@@ -40,9 +40,11 @@
   <link rel="preload" href="assets/fonts/Tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/vendor/bootstrap.rtl.min.css">
   <link rel="stylesheet" href="base.css?v=20261127a">
+  <link rel="stylesheet" href="assets/css/header-icons.css?v=20261129h">
   <link rel="stylesheet" href="assets/css/home.css">
   <link rel="stylesheet" href="assets/css/components.css?v=20261125b">
   <link rel="stylesheet" href="assets/css/extras.css">
+  <link rel="stylesheet" href="assets/css/print-gallery.css?v=20261129g">
   <link rel="stylesheet" href="assets/css/features.css">
   <link rel="stylesheet" href="glass.css?v=20261125b">
   <noscript>
@@ -175,16 +177,19 @@
   </div>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero print-hero">
       <div class="container">
-        <nav class="breadcrumbs" aria-label="مسار التنقل">
-          <a href="index.html">الرئيسية</a>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-          <span>المطبعة</span>
-        </nav>
-        <span class="eyebrow"><span class="pulse-dot"></span> <span>خدمات الطباعة</span></span>
-        <h1><span>كل ما تحتاجه للطباعة</span> <span class="text-gradient">في مكان واحد</span></h1>
-        <p>من بنر الحملة لكروت باسمك… نطبع لك كل اللي بيميّز علامتك، بخامات واضحة وتسليم في الوقت.</p>
+        <div class="print-hero__copy">
+          <nav class="breadcrumbs" aria-label="مسار التنقل">
+            <a href="index.html">الرئيسية</a>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            <span>المطبعة</span>
+          </nav>
+          <span class="eyebrow"><span class="pulse-dot"></span> <span>خدمات الطباعة</span></span>
+          <h1><span>كل ما تحتاجه للطباعة</span> <span class="text-gradient">في مكان واحد</span></h1>
+          <p>من بنر الحملة لكروت باسمك… نطبع لك كل اللي بيميّز علامتك، بخامات واضحة وتسليم في الوقت.</p>
+        </div>
+        <div class="print-hero-gallery" id="printHeroGallery" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -197,6 +202,79 @@
         </div>
         <div class="filter-row" id="printFilters" role="tablist" aria-label="تصفية منتجات الطباعة"></div>
         <div class="services-grid" id="printGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section print-story" aria-labelledby="printProcessTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow"><span class="pulse-dot"></span> <span>كيف نطبع لك؟</span></span>
+          <h2 id="printProcessTitle"><span>من الفكرة</span> <span class="text-gradient">للمطبوعة بين إيدك</span></h2>
+          <p>أربع خطوات واضحة… من غير تعقيد ولا مفاجآت في السعر.</p>
+        </div>
+        <div class="print-process">
+          <article class="print-step" data-step="01" data-reveal>
+            <span>01</span>
+            <h3>اختر المنتج</h3>
+            <p>تصفّح المكتبة وافتح أي منتج لتشوف صورته وخاماته وسعره.</p>
+          </article>
+          <article class="print-step" data-step="02" data-reveal>
+            <span>02</span>
+            <h3>ابعث المقاس والكمية</h3>
+            <p>واتساب أو النموذج — ابعت المقاس والكمية والملف اللي عندك.</p>
+          </article>
+          <article class="print-step" data-step="03" data-reveal>
+            <span>03</span>
+            <h3>نراجع التصميم</h3>
+            <p>نظبط الألوان والحدود ونبعتلك معاينة قبل ما نبدأ الطباعة.</p>
+          </article>
+          <article class="print-step" data-step="04" data-reveal>
+            <span>04</span>
+            <h3>نطبع ونسلّم</h3>
+            <p>طباعة واضحة وتشطيب نظيف وتسليم في الموعد المتفق عليه.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="printMaterialsTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow"><span class="pulse-dot"></span> <span>خامات وتشطيبات</span></span>
+          <h2 id="printMaterialsTitle"><span>اللمسة الأخيرة</span> <span class="text-gradient">بتفرق</span></h2>
+          <p>اختر الخامة والتشطيب اللي يعكس شكل علامتك.</p>
+        </div>
+        <div class="print-chips" data-reveal>
+          <span class="print-chip" style="--i:0">ورق مطفي</span>
+          <span class="print-chip" style="--i:1">لمع عالي</span>
+          <span class="print-chip" style="--i:2">UV موضعي</span>
+          <span class="print-chip" style="--i:3">قص دقيق</span>
+          <span class="print-chip" style="--i:4">فينيل مقاوم</span>
+          <span class="print-chip" style="--i:5">تغليف مخصص</span>
+          <span class="print-chip" style="--i:6">ألوان CMYK</span>
+          <span class="print-chip" style="--i:7">تشطيب يدوي</span>
+        </div>
+        <div class="print-stats" data-reveal>
+          <div class="print-stat"><strong>+10</strong><span>منتج طباعة جاهز للطلب</span></div>
+          <div class="print-stat"><strong>48h</strong><span>أسرع تسليم للبنرات</span></div>
+          <div class="print-stat"><strong>3</strong><span>عملات: جنيه، ريال، درهم</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="printUsesTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow"><span class="pulse-dot"></span> <span>أين تظهر مطبوعاتنا؟</span></span>
+          <h2 id="printUsesTitle"><span>مطبوعاتك</span> <span class="text-gradient">في كل مكان</span></h2>
+          <p>من واجهة المحل لغاية هدية في إيد عميلك — لكل لمسة أثر.</p>
+        </div>
+        <div class="print-uses">
+          <article class="print-use" data-reveal><span class="print-use__orb"></span><h3>محلات ومطاعم</h3><p>واجهات، منيوهات، عروض، وكروت تُعرف بعلامتك.</p></article>
+          <article class="print-use" data-reveal><span class="print-use__orb"></span><h3>معارض وفعاليات</h3><p>بنرات كبيرة وبوسترات ولافتات تلفت النظر من بعيد.</p></article>
+          <article class="print-use" data-reveal><span class="print-use__orb"></span><h3>تغليف وهدايا</h3><p>علب ومفكرات وماجات تحمل اسمك وتزيد قيمة منتجك.</p></article>
+          <article class="print-use" data-reveal><span class="print-use__orb"></span><h3>سيارات وواجهات</h3><p>فينيل وفلكس مقاومين للشمس والمطر وإعلان متنقل.</p></article>
+        </div>
       </div>
     </section>
 
@@ -297,6 +375,9 @@
     <button type="button" class="float-btn float-top" data-back-top aria-label="العودة لأعلى" title="العودة لأعلى">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
     </button>
+    <button type="button" class="float-btn float-bottom" data-scroll-bottom aria-label="انزل لأسفل الصفحة" title="انزل لأسفل الصفحة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </button>
   </div>
 
   <audio id="quranAudio" preload="none" loop aria-hidden="true"></audio>
@@ -309,10 +390,10 @@
   <script src="assets/js/app.js?v=20261125c"></script>
   <script src="assets/js/i18n.js?v=20261128a"></script>
   <script src="assets/js/countries.js?v=20261127a"></script>
-  <script src="assets/js/push.js?v=20261129a"></script>
+  <script src="assets/js/push.js?v=20261129e"></script>
   <script src="assets/js/print-shortcut.js?v=20261128a"></script>
-  <script src="assets/js/print.js?v=20261128a"></script>
-  <script src="chatbot.js?v=20261125b"></script>
+  <script src="assets/js/print.js?v=20261129d"></script>
+  <script src="chatbot.js?v=20261129h"></script>
   <script src="assets/js/extras.js"></script>
   <script src="assets/js/features.js"></script>
   <script>if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }</script>

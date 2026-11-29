@@ -16,7 +16,6 @@
 
   var supported = 'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window;
   var active = false;
-  var fab = null;
   var promptEl = null;
 
   function lang() { return document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'ar'; }
@@ -52,15 +51,11 @@
 
   function text(key) { return (LABELS[lang()] || LABELS.ar)[key] || key; }
 
-  var svg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
-
   function addStyles() {
     if (document.getElementById('neonPushStyles')) return;
     var css = document.createElement('style');
     css.id = 'neonPushStyles';
     css.textContent =
-      '.neon-push-fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}' +
-      '.neon-push-fab.is-on{background:linear-gradient(135deg,rgba(53,245,160,.95),rgba(34,211,238,.85));color:#041014}' +
       '.neon-push-toast{position:fixed;z-index:1060;bottom:5.4rem;inset-inline-end:1.1rem;max-width:min(280px,calc(100vw - 2rem));' +
       'padding:.7rem .9rem;border-radius:12px;border:1px solid rgba(34,211,238,.45);background:rgba(8,14,26,.94);' +
       'color:#e6fbff;font-size:12px;line-height:1.6;box-shadow:0 0 24px rgba(34,211,238,.22)}' +
@@ -102,14 +97,6 @@
     box.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { box.hidden = true; }, 4200);
-  }
-
-  function setLabel(button) {
-    if (!button) return;
-    button.innerHTML = svg;
-    var label = active ? text('enabled') : text('on');
-    button.setAttribute('aria-label', label);
-    button.title = label;
   }
 
   function urlBase64ToUint8Array(value) {
@@ -166,7 +153,6 @@
     await saveSubscription(subscription);
     try { localStorage.setItem(PREF_KEY, '1'); } catch (error) { /* تفضيل فقط */ }
     active = true;
-    setLabel(fab);
     hidePrompt();
     return true;
   }
@@ -359,28 +345,7 @@
   function init() {
     addStyles();
 
-    var stack = document.querySelector('.floating-stack');
-    fab = document.createElement('button');
-    fab.type = 'button';
-    fab.className = 'float-btn neon-push-fab';
-    fab.setAttribute('data-neon-push-ui', '');
-    fab.addEventListener('click', function () { enable(fab); });
-    setLabel(fab);
-
-    if (stack) {
-      stack.appendChild(fab);
-    } else {
-      fab.style.position = 'fixed';
-      fab.style.zIndex = '1045';
-      fab.style.bottom = '1.4rem';
-      fab.style.insetInlineEnd = '1.4rem';
-      document.body.appendChild(fab);
-    }
-
-    window.addEventListener('neon:langchange', function () {
-      setLabel(fab);
-      refreshPromptText();
-    });
+    window.addEventListener('neon:langchange', refreshPromptText);
 
     if (Notification.permission === 'granted') {
       syncExisting().then(function (ok) { if (!ok) notify(text('failed')); });

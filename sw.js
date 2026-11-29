@@ -5,7 +5,7 @@
    - يعمل offline بشكل محدود (الصفحات الأساسية + الهوية البصرية)
    ملاحظة: كل المسارات نسبية لتعمل على Netlify وGitHub Pages معًا.
    ========================================================================== */
-const CACHE_NAME = 'neon-media-v14';
+const CACHE_NAME = 'neon-media-v15';
 
 const PRECACHE = [
   './',
@@ -36,6 +36,8 @@ const PRECACHE = [
   './assets/css/components.css',
   './assets/css/glass.css',
   './assets/css/extras.css',
+  './assets/css/header-icons.css',
+  './assets/css/print-gallery.css',
   './assets/js/app.js',
   './assets/js/store.js',
   './assets/js/i18n.js',

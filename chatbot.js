@@ -103,16 +103,12 @@
   }
 
   var NINO_SVG = '<svg class="nino-fig" viewBox="0 0 48 48" fill="none" aria-hidden="true">'
-    + '<circle cx="24" cy="24" r="22.6" fill="#0b1220" stroke="#22e7ff" stroke-opacity=".78" stroke-width="1.8"/>'
-    + '<path d="M10 44 C11.5 36.5 15.5 32.6 24 32.6 C32.5 32.6 36.5 36.5 38 44 Z" fill="#17203a"/>'
-    + '<path d="M24 14 C30.5 14 33 18.5 33 24.4 C33 29.6 29.4 32.4 24 32.4 C18.6 32.4 15 29.6 15 24.4 C15 18.5 17.5 14 24 14 Z" fill="#f0c3a4"/>'
-    + '<path d="M15 24.2 C14.5 15 19 11.5 24 11.5 C29 11.5 33.5 15 33 24.2 C29.3 17.6 26.5 16.2 24 16.2 C21.5 16.2 18.7 17.6 15 24.2 Z" fill="#191f2e"/>'
-    + '<rect x="9.3" y="22.4" width="4.9" height="9" rx="2.45" fill="#0f1520"/><rect x="33.8" y="22.4" width="4.9" height="9" rx="2.45" fill="#0f1520"/>'
-    + '<path d="M14 22.8 C15.2 14.7 19.1 12 24 12 C28.9 12 32.8 14.7 34 22.8" stroke="#0f1520" stroke-width="3" stroke-linecap="round" fill="none"/>'
-    + '<path d="M17.8 24.2 L21.7 23.9 M26.3 23.9 L30.2 24.2" stroke="#20283a" stroke-width="2" stroke-linecap="round"/>'
-    + '<circle cx="19.5" cy="26.4" r="1.6" fill="#141a27"/><circle cx="28.5" cy="26.4" r="1.6" fill="#141a27"/>'
-    + '<path d="M21.4 30 Q24 32 26.6 30" stroke="#b3765e" stroke-width="1.5" stroke-linecap="round" fill="none"/>'
-    + '<circle cx="38.6" cy="33.6" r="2.7" fill="#35f5a0"/>'
+    + '<rect x="6" y="7" width="36" height="30" rx="13" fill="#0b1220" stroke="#22e7ff" stroke-opacity=".9" stroke-width="2"/>'
+    + '<path d="M17 36.5 L16 44 L25 37" fill="#0b1220" stroke="#22e7ff" stroke-opacity=".9" stroke-width="2" stroke-linejoin="round"/>'
+    + '<circle cx="18" cy="22" r="2.7" fill="#22e7ff"/>'
+    + '<circle cx="24" cy="22" r="2.7" fill="#35f5a0"/>'
+    + '<circle cx="30" cy="22" r="2.7" fill="#22e7ff"/>'
+    + '<path d="M36 6 L37.6 9.8 L41.5 11.5 L37.6 13.2 L36 17 L34.4 13.2 L30.5 11.5 L34.4 9.8 Z" fill="#35f5a0"/>'
     + '</svg>';
 
   /* ---------------------------------------------------------------------- */
