@@ -5,7 +5,7 @@
    - يعمل offline بشكل محدود (الصفحات الأساسية + الهوية البصرية)
    ملاحظة: كل المسارات نسبية لتعمل على Netlify وGitHub Pages معًا.
    ========================================================================== */
-const CACHE_NAME = 'neon-media-v15';
+const CACHE_NAME = 'neon-media-v16';
 
 const PRECACHE = [
   './',
@@ -42,7 +42,7 @@ const PRECACHE = [
   './assets/js/store.js',
   './assets/js/i18n.js',
   './assets/js/countries.js',
-  './assets/js/push.js',
+  './assets/js/site-notifications.js',
   './assets/js/print.js',
   './assets/js/print-shortcut.js',
   './assets/js/home.js',
@@ -122,39 +122,4 @@ self.addEventListener('fetch', function (event) {
   );
 });
 
-/* إشعارات العملاء: تظهر على الموبايل حتى لو الموقع مش مفتوح. */
-self.addEventListener('push', function (event) {
-  var payload = {};
-  if (event.data) {
-    try { payload = event.data.json(); }
-    catch (error) { payload = { body: event.data.text() }; }
-  }
-  var title = String(payload.title || 'نِيون ميديا').slice(0, 120);
-  var options = {
-    body: String(payload.body || '').slice(0, 400),
-    icon: payload.icon || './assets/img/icon-192.png',
-    badge: payload.badge || './assets/img/icon-192.png',
-    tag: payload.tag || 'neon-media',
-    lang: 'ar',
-    dir: 'rtl',
-    data: { url: String(payload.url || './') }
-  };
-  event.waitUntil(self.registration.showNotification(title, options));
-});
-
-self.addEventListener('notificationclick', function (event) {
-  event.notification.close();
-  var target;
-  try {
-    target = new URL(event.notification.data && event.notification.data.url || './', self.location.origin);
-    if (target.origin !== self.location.origin) target = new URL('./', self.location.origin);
-  } catch (error) {
-    target = new URL('./', self.location.origin);
-  }
-  event.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
-    for (var i = 0; i < list.length; i++) {
-      if (list[i].url === target.href && 'focus' in list[i]) return list[i].focus();
-    }
-    if (clients.openWindow) return clients.openWindow(target.href);
-  }));
-});
+/* لا يوجد Web Push — الإشعارات داخل الموقع فقط عبر site-notifications.js */
