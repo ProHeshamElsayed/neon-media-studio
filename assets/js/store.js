@@ -1506,7 +1506,7 @@
   }
 
   // مستند الموقع العام للزوار لا يحتوي بيانات العملاء أو الطلبات (خصوصية).
-  var CLOUD_EXCLUDED = ['orders', 'messages', 'customers', 'notifications', 'receipts'];
+  var CLOUD_EXCLUDED = ['orders', 'messages', 'customers', 'receipts'];
   // مفاتيح أمان لا يجوز أن تصل إلى السحابة العامة أبدًا — تبقى على هذا الجهاز فقط
   var CLOUD_SETTING_SECRETS = ['adminPasswordHash', 'adminTotpEnabled', 'adminTotpSecret', 'pushTopic'];
 
