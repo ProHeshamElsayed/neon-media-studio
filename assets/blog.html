@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark" data-accent="cyan">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#04060c">
+  <meta name="description" content="مقالات نِيون ميديا — نصائح تسويق رقمي، تصميم، سوشيال ميديا.">
+  <meta name="robots" content="index, follow">
+  <title>المقالات | نِيون ميديا</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="manifest" href="site.webmanifest?v=20261115">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var theme = localStorage.getItem('neonTheme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <script src="assets/js/file-origin-guard.js" data-page="blog.html"></script>
+  <link rel="stylesheet" href="assets/vendor/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="base.css?v=20261127a">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261125b">
+  <link rel="stylesheet" href="assets/css/extras.css">
+  <link rel="stylesheet" href="glass.css?v=20261125b">
+  <noscript><style>#preloader{display:none!important}html.js [data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body class="is-loading" data-fixed-meta>
+  <noscript><div class="noscript-note">يرجى تفعيل JavaScript.</div></noscript>
+  <a class="skip-link" href="#main">تخطي</a>
+  <div class="preloader" id="preloader" role="status"><div class="preloader__inner"><div class="loader-mark"><img src="assets/img/logo.svg" alt="نِيون ميديا"></div><div class="loader-bar"><span id="loaderProgress"></span></div><p class="preloader__hint">نجهّز…</p></div></div>
+  <div class="bg-effects" aria-hidden="true"><span class="aurora aurora--1"></span><span class="aurora aurora--2"></span><span class="aurora aurora--3"></span></div>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar" aria-label="التنقل الرئيسي"><div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-mark"><img src="assets/img/logo.svg" alt="" data-logo></span>
+        <span class="brand-text"><strong data-bind="settings.siteName">هشام السيد</strong><span data-bind="settings.brandLatin">NEON MEDIA</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="index.html#about">نبذة عنا</a>
+        <a href="index.html#services">خدماتنا</a>
+        <a href="index.html#works">أعمالنا</a>
+        <a href="index.html#clients">عملائنا</a>
+        <a href="contact.html">الاتصال والمساعدة</a>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="تفعيل الوضع الفاتح" aria-pressed="false" title="الوضع الفاتح">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <a class="icon-btn account-link" id="headerAccountLink" href="account.html" aria-label="حسابي" title="حسابي"><span class="account-link__label" id="headerAccountName">حسابي</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.4" r="3.1"/><path d="M5.9 19.1c.9-2.7 3.2-4.2 6.1-4.2s5.2 1.5 6.1 4.2"/></svg>
+        </a>
+        <a class="nav-whatsapp" href="https://wa.me/201017908893" data-wa-link data-wa-text="مرحبًا نِيون ميديا، أريد الاستفسار عن خدماتكم." target="_blank" rel="noopener noreferrer" aria-label="تواصل واتساب">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+          <span>اطلب الآن</span>
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+      </div>
+    </div></nav>
+  </header>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <button type="button" class="mobile-menu__close" data-menu-close aria-label="إغلاق القائمة" title="إغلاق">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+    <div class="mobile-menu__controls">
+      <button type="button" class="mobile-menu__control" data-theme-toggle aria-label="تفعيل الوضع الفاتح" aria-pressed="false" title="الوضع">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+        <span data-mobile-theme-label data-no-i18n>الوضع</span>
+      </button>
+      <button type="button" class="mobile-menu__control" data-mobile-lang-toggle aria-label="Switch language" title="English">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.7 3.8 9S14.6 18.4 12 21c-2.6-2.6-3.8-5.7-3.8-9S9.4 5.6 12 3Z"/></svg>
+        <span data-mobile-lang-label data-no-i18n>EN</span>
+      </button>
+    </div>
+    <div class="mobile-menu__nav">
+      <a href="account.html">حسابي وطلباتي <span>01</span></a>
+      <a href="index.html">الرئيسية <span>02</span></a>
+      <a href="index.html#about">نبذة عنا <span>03</span></a>
+      <a href="index.html#services">خدماتنا <span>04</span></a>
+      <a href="index.html#works">أعمالنا <span>05</span></a>
+      <a href="index.html#clients">عملائنا <span>06</span></a>
+      <a href="contact.html">الاتصال والمساعدة <span>07</span></a>
+    </div>
+    <div class="mobile-menu__footer"><span>© <span data-year>2026</span> نِيون ميديا</span></div>
+  </div>
+
+  <main id="main">
+    <section class="page-hero"><div class="container">
+      <span class="eyebrow"><span class="pulse-dot"></span> مقالات</span>
+      <h1>نصائح <span class="text-gradient">للنمو</span></h1>
+      <p>مختصرات عملية من تجربتنا في التسويق والتصميم.</p>
+    </div></section>
+
+    <section class="section"><div class="container">
+      <div class="services-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+        <article class="card-neon" data-reveal>
+          <h3>5 نصائح لتصاميم سوشيال ميديا تجذب التوقف</h3>
+          <p class="text-muted">التباين، التسلسل، CTA واضح، صور حقيقية، واختبار A/B.</p>
+          <a class="btn-ghost btn-sm mt-2" href="#">اقرأ المزيد</a>
+        </article>
+        <article class="card-neon" data-reveal>
+          <h3>كيف تختار ألوان علامتك (بدون مبالغة)</h3>
+          <p class="text-muted">3 ألوان كحد أقصى، تباين للقراءة، واختبار على mobile.</p>
+          <a class="btn-ghost btn-sm mt-2" href="#">اقرأ المزيد</a>
+        </article>
+        <article class="card-neon" data-reveal>
+          <h3>التصوير: 3 إعدادات ترفع جودة صورك</h3>
+          <p class="text-muted">إضاءة، زاوية، ومعالجة لونية موحدة.</p>
+          <a class="btn-ghost btn-sm mt-2" href="#">اقرأ المزيد</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-bottom"><p>© <span data-year>2026</span> <span data-bind="settings.siteName">نِيون ميديا</span> — جميع الحقوق محفوظة.</p></div></div></footer>
+
+  <audio id="quranAudio" preload="none" loop aria-hidden="true"></audio>
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/firebase-sync.js?v=20261125b"></script>
+  <script src="assets/js/site-seed.js?v=20261125b"></script>
+  <script src="assets/js/store.js?v=20261128a"></script>
+  <script src="assets/js/app.js?v=20261125c"></script>
+  <script src="assets/js/i18n.js?v=20261128a"></script>
+  <script src="assets/js/countries.js?v=20261127a"></script>
+  <script src="assets/js/push.js?v=20261129a"></script>
+  <script src="assets/js/print-shortcut.js?v=20261128a"></script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</body>
+</html>

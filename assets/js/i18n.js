@@ -15,7 +15,7 @@
   var CACHE_KEY = 'neonTranslationCache';
   var ARABIC = /[\u0600-\u06FF]/;
   // عناصر تتولى هي لغتها بنفسها (مفتاح اللغة/الوضع/الدولة) — لا تُرسل للترجمة.
-  var SKIP_API = '#neonLangSwitch button, [data-mobile-lang-label], [data-mobile-theme-label], #neonCountrySelect, #neonCountrySelectMobile, script, style, noscript';
+  var SKIP_API = '#neonLangSwitch button, [data-mobile-lang-label], [data-mobile-theme-label], #neonCountrySelect, #neonCountrySelectMobile, [data-neon-push-ui], [data-neon-print-ui], script, style, noscript';
   var DICT = {
     "— جميع الحقوق محفوظة.": "— All rights reserved.",
     "> فكرة": "> Idea",
@@ -491,6 +491,35 @@
     "تاريخ السداد": "Payment date",
     "الخدمة": "Service",
     "الإجمالي": "Total",
+    "المطبعة": "Printing",
+    "المطبعة | نِيون ميديا": "Printing | NEON MEDIA",
+    "خدمات الطباعة": "Printing services",
+    "كل ما تحتاجه للطباعة": "Everything you need for printing",
+    "في مكان واحد": "in one place",
+    "منتجات الطباعة": "Printing products",
+    "بأسعار واضحة": "with clear prices",
+    "اختار المنتج اللي يناسبك، وابعثلنا المقاس والكمية والتصميم على واتساب.": "Pick the product you need, then send us the size, quantity and artwork on WhatsApp.",
+    "تصفية منتجات الطباعة": "Filter printing products",
+    "ابعث المقاس والكمية والتصميم": "Send the size, quantity and artwork",
+    "اطلب طباعة": "Order printing",
+    "كل المنتجات": "All products",
+    "كل ما تحتاجه للطباعة في مكان واحد": "Everything you need for printing in one place",
+    "من بنر الحملة لكروت باسمك… نطبع لك كل اللي بيميّز علامتك، بخامات واضحة وتسليم في الوقت.": "From campaign banners to cards with your name… we print everything that makes your brand stand out, with clear materials and on-time delivery.",
+    "لا توجد منتجات طباعة في هذا التصنيف حاليًا.": "No printing products in this category yet.",
+    "التفاصيل": "Details",
+    "مدة التنفيذ": "Turnaround",
+    "جاهز تطلب؟": "Ready to order?",
+    "ابعث المقاس والكمية والتصميم، ونرجعلك بسعر واضح خلال ساعات العمل.": "Send the size, quantity and artwork, and we'll get back to you with a clear quote during business hours.",
+    "طباعة بنر": "Banner printing",
+    "طباعة فلكس": "Flex printing",
+    "فينيل استيكر": "Vinyl stickers",
+    "كروت شخصية": "Business cards",
+    "بوسترات جدارية": "Wall posters",
+    "منيو مطاعم وكافيهات": "Restaurant and café menus",
+    "علب وتغليف مخصص": "Custom packaging",
+    "ملصقات سيارات": "Car decals",
+    "هدايا مخصصة": "Custom gifts",
+    "تقويمات سنوية": "Annual calendars",
     "خدمة": "Service",
     "عنصر": "item"
   };
@@ -749,11 +778,11 @@
     walk(document.body);
     var btn = document.querySelector('#neonLangSwitch button');
     if (btn) {
-      btn.textContent = lang === 'en' ? 'ع' : 'EN';
+      btn.textContent = lang === 'en' ? 'عربي' : 'EN';
       btn.title = lang === 'en' ? 'العربية' : 'English';
     }
     Array.prototype.forEach.call(document.querySelectorAll('[data-mobile-lang-label]'), function (label) {
-      label.textContent = lang === 'en' ? 'ع' : 'EN';
+      label.textContent = lang === 'en' ? 'عربي' : 'EN';
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-mobile-theme-label]'), function (label) {
       label.textContent = lang === 'en' ? 'Theme' : 'الوضع';
