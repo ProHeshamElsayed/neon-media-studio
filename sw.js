@@ -5,7 +5,7 @@
    - يعمل offline بشكل محدود (الصفحات الأساسية + الهوية البصرية)
    ملاحظة: كل المسارات نسبية لتعمل على Netlify وGitHub Pages معًا.
    ========================================================================== */
-const CACHE_NAME = 'neon-media-v16';
+const CACHE_NAME = 'neon-media-v17';
 
 const PRECACHE = [
   './',
@@ -42,7 +42,6 @@ const PRECACHE = [
   './assets/js/store.js',
   './assets/js/i18n.js',
   './assets/js/countries.js',
-  './assets/js/site-notifications.js',
   './assets/js/print.js',
   './assets/js/print-shortcut.js',
   './assets/js/home.js',
@@ -122,4 +121,4 @@ self.addEventListener('fetch', function (event) {
   );
 });
 
-/* لا يوجد Web Push — الإشعارات داخل الموقع فقط عبر site-notifications.js */
+/* لا يوجد Web Push ولا نافذة حملات — إشعارات الموقع عبر جرس الهيدر فقط */
