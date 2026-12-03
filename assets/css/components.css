@@ -152,7 +152,7 @@ html[data-theme='light'] .form-select {
 .contact-method__arrow { color: var(--muted-2); flex: 0 0 auto; transition: transform 0.25s ease, color 0.25s ease; }
 .contact-method__arrow svg { width: 16px; height: 16px; }
 .contact-method:hover .contact-method__arrow { color: var(--accent); transform: translateX(-3px); }
-.contact-methods .social-row { margin-top: 0.8rem; }
+.contact-panel .social-row { margin-top: 1.45rem; }
 .social-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .social-btn {
   width: 38px;

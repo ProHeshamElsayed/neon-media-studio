@@ -162,12 +162,22 @@
     });
   }
 
+  function applyMapVisibility() {
+    var map = qs('.map-cta');
+    if (!map) return;
+    var data = store ? store.get() : null;
+    var visible = !(data && data.settings && data.settings.contactMapVisible === false);
+    if (visible) map.removeAttribute('hidden');
+    else map.setAttribute('hidden', '');
+  }
+
   /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
   function renderAll() {
     renderServiceOptions();
     renderFaqs();
+    applyMapVisibility();
   }
 
   function boot() {

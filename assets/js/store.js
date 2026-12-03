@@ -167,6 +167,7 @@
       contactChannelsTitle: 'قنوات التواصل المباشر',
       contactHoursTitle: 'ساعات العمل',
       contactFormTitle: 'أرسل لنا تفاصيل مشروعك',
+      contactMapVisible: true,
       quickFaqTitle: 'أسئلة',
       quickFaqTitleAccent: 'سريعة',
       promoEnabled: false,
