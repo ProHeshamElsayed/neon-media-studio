@@ -39,9 +39,18 @@ export default async (request, context) => {
   url.searchParams.set('tags', tags);
   if (click) url.searchParams.set('click', click);
 
+  // الهيدرز دي هي اللي بتخلي ntfy يطلع الإشعار في شريط الإشعارات على الجوال
+  // (مش بس رسالة جوه التطبيق). القيم لاتينية فآمنة في HTTP headers.
+  const headers = {
+    'Content-Type': 'text/plain; charset=utf-8',
+    'X-Priority': String(priority),
+    'X-Tags': tags
+  };
+  if (click) headers['X-Click'] = click;
+
   const response = await fetch(url.toString(), {
     method: 'POST',
-    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    headers,
     body: message
   });
 
