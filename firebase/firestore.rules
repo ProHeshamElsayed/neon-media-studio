@@ -1,0 +1,144 @@
+rules_version = '2';
+
+// ============================================================================
+// NÉON MEDIA — قواعد Firestore الآمنة (النسخة الحالية: كتابة مباشرة من المتصفح)
+// ----------------------------------------------------------------------------
+// خطوات النشر (مرة واحدة):
+// 1) سجّل الدخول إلى admin.html بإيميل المشرف.
+// 2) لو البريد غير مفعّل، اللوحة تبعت رابط تفعيل — افتحه وفعّل البريد.
+// 3) Firebase Console → Firestore Database → Rules → الصق هذا الملف → Publish.
+//
+// ملاحظة: غيّر الإيميل في adminEmail() لو غيّرت حساب المشرف.
+// بعد نشر هذه القواعد:
+// - الزائر يقرأ المحتوى فقط، ولا يكتب إلا الطلبات/الرسائل/التقييمات بصيغة محددة.
+// - كل الكتابة الإدارية تتطلب حساب المشرف نفسه + بريد مفعّل.
+// ============================================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function adminEmail() {
+      return 'pro.heshamelsayed@gmail.com';
+    }
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == adminEmail();
+    }
+
+    function shortText(value, max) {
+      return value is string && value.size() > 0 && value.size() <= max;
+    }
+
+    function validPublicTimestamp(value) {
+      return value is timestamp || value is string;
+    }
+
+    // مستند الموقع الكامل: قراءة عامة، كتابة للمشرف فقط.
+    match /sites/{id} {
+      allow read: if id == 'neon-media';
+      allow write: if isAdmin();
+    }
+
+    // مجموعات المحتوى العامة: قراءة للجميع، كتابة للمشرف فقط.
+    match /{col}/{id} {
+      allow read: if col in [
+        'services', 'printServices', 'works', 'testimonials', 'packages',
+        'payments', 'faqs', 'templates', 'banners', 'popups'
+      ];
+      allow write: if isAdmin();
+    }
+
+    // ملف العميل: صاحبه فقط أو المشرف.
+    match /clients/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow write: if isAdmin() || (signedIn() && request.auth.uid == uid);
+    }
+
+    // الطلبات: الزائر ينشئ فقط، والقراءة/التعديل للمشرف (أو صاحب الطلب المسجّل).
+    match /orders/{id} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid);
+
+      allow create: if request.resource.data.keys().hasOnly([
+        'id', 'orderNo', 'number', 'numberPrefix', 'name', 'phone', 'notes',
+        'quantity', 'orderType', 'itemType', 'serviceId', 'serviceTitle', 'unit',
+        'items', 'subtotal', 'vatEnabled', 'vatRate', 'vatAmount', 'total', 'amount',
+        'currency', 'country', 'paymentId', 'paymentMethod', 'paymentType',
+        'paymentValue', 'paymentInstructions', 'status', 'source', 'userId',
+        'customerEmail', 'email', 'createdAt'
+        ])
+        && request.resource.data.status == 'جديد'
+        && shortText(request.resource.data.name, 120)
+        && shortText(request.resource.data.phone, 40)
+        && request.resource.data.notes is string
+        && request.resource.data.notes.size() <= 4000
+        && request.resource.data.total is number
+        && request.resource.data.total >= 0
+        && request.resource.data.total <= 100000000
+        && validPublicTimestamp(request.resource.data.createdAt)
+        && (
+          (signedIn() && request.resource.data.userId == request.auth.uid)
+          || (!signedIn() && request.resource.data.userId == '')
+        );
+
+      allow update, delete: if isAdmin();
+    }
+
+    // رسائل الزوار: إنشاء فقط بحالة ابتدائية، والباقي للمشرف.
+    match /messages/{id} {
+      allow create: if request.resource.data.keys().hasOnly([
+        'id', 'name', 'phone', 'email', 'service', 'message', 'source', 'status', 'createdAt'
+      ])
+        && request.resource.data.status == 'جديد';
+
+      allow read, update, delete: if isAdmin();
+    }
+
+    // بيانات إدارية حساسة: للمشرف فقط.
+    match /adminSessions/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    // تقييمات الخدمة: الزائر ينشئ تقييمًا معلّقًا فقط، والمراجعة/النشر للمشرف.
+    // لا يُسمح للزائر بقراءة المجموعة (تحتوي هاتف/بريد)، والمعتمد يُنشر داخل مستند الموقع.
+    match /reviews/{id} {
+      allow create: if request.resource.data.keys().hasOnly([
+        'id', 'name', 'phone', 'email', 'orderNo', 'serviceId', 'serviceTitle',
+        'rating', 'quality', 'speed', 'communication', 'recommend', 'title',
+        'comment', 'consent', 'status', 'active', 'source', 'createdAt'
+      ])
+        && request.resource.data.status == 'قيد المراجعة'
+        && request.resource.data.active == false
+        && request.resource.data.consent == true
+        && request.resource.data.name is string
+        && request.resource.data.comment is string
+        && request.resource.data.rating is number
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5;
+
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /counters/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    match /customers/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    match /notifications/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    // أي شيء آخر: ممنوع تمامًا.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

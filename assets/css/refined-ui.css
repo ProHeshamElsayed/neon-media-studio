@@ -1,0 +1,117 @@
+/* طبقة التصميم العصري: نيون أقل، وضوح أكثر */
+:root {
+  --ui-radius: 18px;
+  --ui-border: rgba(255,255,255,.1);
+}
+
+body {
+  text-rendering: optimizeLegibility;
+}
+
+.site-header,
+.admin-topbar {
+  backdrop-filter: blur(18px);
+  background: rgba(5, 9, 17, .82);
+  border-bottom-color: rgba(255,255,255,.08);
+}
+
+.section-head {
+  max-width: 820px;
+}
+
+.section-head h2 {
+  letter-spacing: -.045em;
+}
+
+.service-card,
+.package-card,
+.work-card,
+.testimonial-card,
+.review-form-card,
+.reviews-summary {
+  border-radius: var(--ui-radius);
+  border-color: var(--ui-border);
+  box-shadow: 0 14px 40px rgba(0,0,0,.16);
+  transition: transform .25s ease, border-color .25s ease, background .25s ease;
+}
+
+.service-card:hover,
+.package-card:hover,
+.work-card:hover,
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(var(--accent-rgb), .38);
+}
+
+.service-card::before,
+.package-card::before,
+.work-card::before {
+  opacity: .35;
+}
+
+.btn-neon,
+.btn-ghost,
+.btn-soft {
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.hero__copy h1 {
+  letter-spacing: -.06em;
+  line-height: 1.08;
+}
+
+.hero__text {
+  max-width: 650px;
+  line-height: 1.9;
+}
+
+.admin-sidebar {
+  background: rgba(7, 10, 18, .94);
+  border-inline-start-color: rgba(255,255,255,.08);
+}
+
+.admin-nav__link {
+  border-radius: 12px;
+  margin-block: 2px;
+}
+
+.admin-content {
+  max-width: 1500px;
+}
+
+.admin-view .view-head {
+  padding-bottom: .35rem;
+}
+
+.admin-view .panel,
+.admin-view .settings-card,
+.admin-view .data-row {
+  border-radius: var(--ui-radius);
+  border-color: var(--ui-border);
+}
+
+.admin-view .stat-card {
+  border-radius: var(--ui-radius);
+  box-shadow: 0 12px 30px rgba(0,0,0,.14);
+}
+
+.admin-table thead th {
+  background: rgba(255,255,255,.035);
+}
+
+@media (max-width: 700px) {
+  .admin-topbar__title strong {
+    font-size: 1rem;
+  }
+  .view-head {
+    gap: 1rem;
+  }
+  .view-head__actions {
+    width: 100%;
+  }
+  .view-head__actions .btn-neon,
+  .view-head__actions .btn-ghost {
+    width: 100%;
+  }
+}
