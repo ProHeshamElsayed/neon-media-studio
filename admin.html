@@ -1254,12 +1254,22 @@
             <div class="settings-card">
               <div class="settings-card__head">
                 <span class="settings-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg></span>
-                <div><h2>تصدير البيانات</h2><p>ملف واحد يحتوي الخدمات والأعمال والإعدادات والطلبات.</p></div>
+                <div><h2>تصدير البيانات</h2><p>ملف JSON للنسخ الاحتياطي + ملف CSV جاهز للاستيراد في Excel.</p></div>
               </div>
               <div class="settings-card__body">
-                <p class="form-text" style="margin:0 0 .8rem">احتفظ بالملف في مكان آمن. يمكنك استيراده في أي متصفح آخر.</p>
+                <p class="form-text" style="margin:0 0 .8rem">للنظام المحاسبي: نزّل ملف Excel الجاهز مرة واحدة، ثم صدّر الطلبات CSV وافتحه/استورده في Excel (شيت الإيرادات).</p>
                 <div class="backup-actions">
-                  <button type="button" class="btn-neon btn-sm" id="exportBtn">
+                  <a class="btn-neon btn-sm" href="Neon-Media-Accounting-System.xlsx" download>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
+                    تنزيل نظام Excel المحاسبي
+                  </a>
+                  <button type="button" class="btn-soft btn-sm" id="exportOrdersCsvBtn2">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
+                    تصدير الطلبات CSV (Excel)
+                  </button>
+                </div>
+                <div class="backup-actions" style="margin-top:.6rem">
+                  <button type="button" class="btn-ghost btn-sm" id="exportBtn">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
                     تنزيل نسخة JSON
                   </button>
@@ -1618,7 +1628,7 @@
 <script src="assets/js/admin-2fa.js?v=20261125b"></script>
 <script src="assets/js/admin-devices.js?v=20261125b"></script>
   <script src="assets/js/app.js?v=20261125c"></script>
-  <script src="assets/js/admin.js?v=20261208a"></script>
+  <script src="assets/js/admin.js?v=20261217a"></script>
   <script src="assets/js/admin-bell.js?v=20261217a"></script>
 </body>
 </html>

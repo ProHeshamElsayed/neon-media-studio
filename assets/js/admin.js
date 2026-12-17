@@ -4675,16 +4675,31 @@ function fmtMoney(v){ return (Number(v||0)).toLocaleString('ar-EG', {minimumFrac
       return;
     }
     var rows = [
-      ['رقم الطلب', 'التاريخ', 'العميل', 'الهاتف', 'الخدمة', 'المبلغ', 'العملة', 'طريقة الدفع', 'الحالة', 'ملاحظات']
+      ['رقم الطلب', 'التاريخ', 'العميل', 'الهاتف', 'البريد', 'الخدمة', 'المبلغ قبل الضريبة', 'الضريبة', 'الإجمالي', 'العملة', 'طريقة الدفع', 'حالة الدفع', 'حالة الطلب', 'ملاحظات']
     ].concat(list.map(function (order) {
+      var subtotal = order.subtotal != null ? order.subtotal : (order.amount != null ? order.amount : '');
+      var vat = order.vatAmount != null ? order.vatAmount : (order.taxAmount != null ? order.taxAmount : '');
+      var total = order.total != null ? order.total : (order.amount != null ? order.amount : '');
       return [
-        order.id, fmtDate(order.createdAt, true), order.name, order.phone, order.serviceTitle,
-        order.amount, order.currency || settings().currency, order.paymentMethod, order.status, order.notes
+        order.id || order.orderNo || '',
+        fmtDate(order.createdAt, true),
+        order.name || '',
+        order.phone || '',
+        order.email || order.customerEmail || '',
+        order.serviceTitle || order.orderType || '',
+        subtotal,
+        vat,
+        total,
+        order.currency || settings().currency,
+        order.paymentMethod || '',
+        order.paymentStatus || '',
+        order.status || '',
+        order.notes || ''
       ];
     }));
     var csv = '\uFEFF' + rows.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n');
     downloadFile('neon-orders-' + new Date().toISOString().slice(0, 10) + '.csv', csv, 'text/csv;charset=utf-8');
-    if (window.NeonUI) window.NeonUI.toast('تم تصدير ' + list.length + ' طلب إلى CSV.', 'success');
+    if (window.NeonUI) window.NeonUI.toast('تم تصدير ' + list.length + ' طلب إلى CSV (جاهز لفتح/استيراد في Excel).', 'success');
   }
 
   function onImportFile(event) {
@@ -5171,6 +5186,8 @@ function fmtMoney(v){ return (Number(v||0)).toLocaleString('ar-EG', {minimumFrac
 
     var exportOrders = qs('#exportOrdersBtn');
     if (exportOrders) exportOrders.addEventListener('click', exportOrdersCsv);
+    var exportOrders2 = qs('#exportOrdersCsvBtn2');
+    if (exportOrders2) exportOrders2.addEventListener('click', exportOrdersCsv);
 
     var markAllRead = qs('#markAllReadBtn');
     if (markAllRead) {
