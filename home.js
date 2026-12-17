@@ -1421,9 +1421,15 @@ function renderClientsMarquee() {
           status: 'جديد'
         }, { cloud: false, silentPush: true });
         if (store.sendPhonePush) {
+          var msgLines = [
+            '👤 الاسم: ' + (entry.name || 'زائر')
+          ];
+          if (entry.phone) msgLines.push('📞 الهاتف: ' + entry.phone);
+          if (entry.service) msgLines.push('📦 الخدمة: ' + entry.service);
+          msgLines.push('💬 الرسالة: ' + String(entry.message || '').replace(/\s+/g, ' ').trim().substring(0, 180));
           store.sendPhonePush(
             '💬 رسالة جديدة من الموقع',
-            (entry.name || 'زائر') + ': ' + String(entry.message || '').replace(/\s+/g, ' ').trim().substring(0, 140)
+            msgLines.join('\n')
           );
         }
 
@@ -1666,9 +1672,16 @@ function renderClientsMarquee() {
             email: customerEmail
           }, { sequence: sequence, cloud: false, silentPush: true });
           if (store.sendPhonePush) {
+            var pushLines = [
+              '👤 الاسم: ' + (order.name || 'عميل'),
+              '📦 الخدمة: ' + (order.serviceTitle || order.orderType || 'خدمة'),
+              '💰 المبلغ: ' + money(order.total)
+            ];
+            if (order.phone) pushLines.push('📞 الهاتف: ' + order.phone);
+            if (order.city || order.country) pushLines.push('📍 الموقع: ' + [order.city, order.country].filter(Boolean).join(' - '));
             store.sendPhonePush(
               '🛒 طلب جديد ' + (order.orderNo || order.id || ''),
-              (order.name || 'عميل') + ' · ' + money(order.total) + (order.phone ? ' · ' + order.phone : '')
+              pushLines.join('\n')
             );
           }
           var text = buildOrderWhatsApp(order);
