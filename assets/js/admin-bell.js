@@ -487,23 +487,11 @@
     detail.records.forEach(function (item) {
       if (detail.collection === 'orders') {
         addAlert('order', 'طلب جديد ' + (item.orderNo || item.number ? '#' + (item.orderNo || item.number) : ''), orderBody(item), 'orders', 'order:' + (item._cloudId || item.id));
-        if (window.NeonStore && window.NeonStore.sendPhonePush) {
-          window.NeonStore.sendPhonePush(
-            '🛒 طلب جديد ' + (item.orderNo || item.number || ''),
-            orderBody(item),
-            { priority: 5 }
-          );
-        }
+
       } else if (detail.collection === 'messages') {
         var excerpt = String(item.message || '').replace(/\s+/g, ' ').slice(0, 110);
         addAlert('message', 'رسالة جديدة' + (item.name ? ' من ' + item.name : ''), excerpt || 'رسالة من صفحة التواصل', 'messages', 'message:' + (item._cloudId || item.id));
-        if (window.NeonStore && window.NeonStore.sendPhonePush) {
-          window.NeonStore.sendPhonePush(
-            '💬 رسالة جديدة من الموقع',
-            excerpt || 'رسالة من صفحة التواصل',
-            { priority: 5 }
-          );
-        }
+
       } else if (detail.collection === 'reviews') {
         var stars = Math.max(1, Math.min(5, Math.round(Number(item.rating) || 5)));
         var reviewBody = (item.name || 'عميل') + ' · ' + (item.serviceTitle || 'خدمة') +
