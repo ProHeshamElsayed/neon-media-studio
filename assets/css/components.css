@@ -693,8 +693,59 @@ html[data-theme='light'] .btn-close { filter: none; }
   font-weight: 800;
   letter-spacing: 1px;
 }
-.success-actions { display: flex; flex-direction: column; gap: 0.5rem; padding: 0 1.4rem 1.4rem; }
+.success-actions { display: flex; flex-direction: column; gap: 0.6rem; padding: 0 1.15rem 1.25rem; }
 .success-actions .btn { width: 100%; }
+.btn-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.85rem 1.2rem;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #25D366, #1ebe5a);
+  color: #062a14;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn-wa:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(37, 211, 102, 0.36); filter: saturate(1.05); color: #062a14; }
+.btn-wa:active { transform: translateY(0); }
+.btn-wa svg { width: 20px; height: 20px; flex: 0 0 auto; }
+.btn-ghost, .btn-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.btn-ghost:hover { background: var(--surface-3); border-color: rgba(var(--accent-rgb), 0.35); }
+.btn-ghost svg { width: 16px; height: 16px; flex: 0 0 auto; opacity: 0.85; }
+.btn-soft {
+  background: var(--surface-3);
+  color: var(--muted);
+  border: 1px solid transparent;
+}
+.btn-soft:hover { color: var(--text); border-color: var(--line); }
 .success-pay-note {
   margin: 0.4rem 0 0;
   padding: 0.7rem 0.9rem;
