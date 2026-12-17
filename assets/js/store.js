@@ -2731,9 +2731,15 @@
 
     // إشعار جوال فوري للمالك (ntfy) — لا يوقف الطلب ولا يظهر للعميل.
     if (!(options && options.silentPush)) {
+      var pushLines = [
+        '👤 الاسم: ' + (entry.name || 'عميل'),
+        '📦 الخدمة: ' + (entry.serviceTitle || entry.orderType || 'خدمة'),
+        '💰 المبلغ: ' + formatMoneyFixed(entry.total)
+      ];
+      if (entry.phone) pushLines.push('📞 الهاتف: ' + entry.phone);
       sendPhonePush(
         '🛒 طلب جديد ' + (entry.orderNo || entry.id || ''),
-        (entry.name || 'عميل') + ' · ' + formatMoneyFixed(entry.total) + (entry.phone ? ' · ' + entry.phone : '')
+        pushLines.join('\n')
       );
     }
     return entry;
@@ -2816,9 +2822,15 @@
     persist({ cloud: !(options && options.cloud === false) });
     // إشعار جوال فوري للمالك (ntfy) — لا يوقف الرسالة.
     if (!(options && options.silentPush)) {
+      var msgLines = [
+        '👤 الاسم: ' + (entry.name || 'زائر')
+      ];
+      if (entry.phone) msgLines.push('📞 الهاتف: ' + entry.phone);
+      if (entry.service) msgLines.push('📦 الخدمة: ' + entry.service);
+      msgLines.push('💬 الرسالة: ' + String(entry.message || '').replace(/\s+/g, ' ').trim().substring(0, 180));
       sendPhonePush(
         '💬 رسالة جديدة من الموقع',
-        (entry.name || 'زائر') + ': ' + String(entry.message || '').replace(/\s+/g, ' ').trim().substring(0, 140)
+        msgLines.join('\n')
       );
     }
     return entry;
