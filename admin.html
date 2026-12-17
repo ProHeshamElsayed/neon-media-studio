@@ -35,7 +35,6 @@
   <link rel="stylesheet" href="base.css?v=20261126d">
   <link rel="stylesheet" href="assets/css/components.css?v=20261202a">
   <link rel="stylesheet" href="assets/css/admin.css?v=20261208a">
-  <link rel="stylesheet" href="assets/css/accounting-ui.css?v=20261213a">
   <link rel="stylesheet" href="assets/css/refined-ui.css?v=20261213b">
   <link rel="stylesheet" href="glass.css?v=20261202a">
   <link rel="stylesheet" href="assets/css/admin-bell.css?v=20261125b">
@@ -275,31 +274,6 @@
           التقارير
         </button>
 
-        <div class="admin-nav__label admin-nav__label--green">المحاسبة</div>
-        <button type="button" class="admin-nav__link" data-view-btn="accounting">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-card"/></svg>
-          المحاسبة
-        </button>
-        <a class="admin-nav__link" href="accounting.html">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg>
-          فتح النظام المحاسبي الكامل
-        </a>
-        <button type="button" class="admin-nav__link" data-view-btn="journal">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg>
-          دفتر اليومية
-        </button>
-        <button type="button" class="admin-nav__link" data-view-btn="materials">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-box"/></svg>
-          أسعار الخامات
-        </button>
-        <button type="button" class="admin-nav__link" data-view-btn="manualServices">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg>
-          خدمات يدوية
-        </button>
-        <button type="button" class="admin-nav__link" data-view-btn="tax">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>
-          الإقرارات الضريبية
-        </button>
 
         <div class="admin-nav__label admin-nav__label--green">النظام</div>
         <button type="button" class="admin-nav__link" data-view-btn="design">
@@ -1267,164 +1241,6 @@
           </div>
         </section>
 
-        <!-- ================= Accounting (Dashboard) ================= -->
-        <section class="admin-view" data-view="accounting" hidden>
-          <div class="view-head">
-            <div>
-              <h1>المحاسبة</h1>
-              <p>نظرة مالية سريعة: الإيرادات، المصروفات، وصافي الربح مع تقارير يومية/شهرية/سنوية.</p>
-            </div>
-            <div class="view-head__actions">
-              <button type="button" class="btn-ghost btn-sm" id="acctRefreshBtn">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"/></svg>
-                تحديث
-              </button>
-            </div>
-          </div>
-          <div class="list-toolbar">
-            <select class="form-select" id="acctPeriod" aria-label="الفترة">
-              <option value="today">اليوم</option>
-              <option value="month" selected>هذا الشهر</option>
-              <option value="year">هذه السنة</option>
-              <option value="custom">فترة مخصصة</option>
-            </select>
-            <input type="date" class="form-control" id="acctFrom" aria-label="من">
-            <input type="date" class="form-control" id="acctTo" aria-label="إلى">
-            <span class="list-toolbar__count" id="acctPeriodLabel"></span>
-          </div>
-          <div class="stat-grid" id="acctKpis"></div>
-          <div class="panel" style="margin-top:1rem">
-            <div class="panel__head"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-database"/></svg> ملخص التقرير</h2></div>
-            <div class="panel__body" id="acctSummary"></div>
-          </div>
-        </section>
-
-        <!-- ================= Journal ================= -->
-        <section class="admin-view" data-view="journal" hidden>
-          <div class="view-head">
-            <div>
-              <h1>دفتر اليومية</h1>
-              <p>سجّل المصروفات والإيرادات اليدوية (خامات، أجور، نقل، إيرادات أخرى) لحساب صافي الربح بدقة.</p>
-            </div>
-            <div class="view-head__actions">
-              <button type="button" class="btn-neon btn-sm" id="addJournalBtn">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg>
-                قيد جديد
-              </button>
-            </div>
-          </div>
-          <div class="list-toolbar">
-            <div class="search-wrap">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
-              <input type="search" class="form-control" id="search-journal" placeholder="ابحث في القيود…" autocomplete="off">
-            </div>
-            <select class="form-select" id="filter-journal" aria-label="النوع">
-              <option value="">الكل</option>
-              <option value="expense">مصروف</option>
-              <option value="income">إيراد</option>
-            </select>
-            <span class="list-toolbar__count" id="count-journal"></span>
-          </div>
-          <div class="table-wrap">
-            <table class="admin-table">
-              <thead><tr><th>التاريخ</th><th>النوع</th><th>التصنيف</th><th>البيان</th><th>المبلغ</th><th>طريقة الدفع</th><th class="cell-actions">إجراءات</th></tr></thead>
-              <tbody id="journalTableBody"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- ================= Materials ================= -->
-        <section class="admin-view" data-view="materials" hidden>
-          <div class="view-head">
-            <div>
-              <h1>أسعار الخامات</h1>
-              <p>سجّل الخامات وأسعارها المتغيرة. عند تعديل السعر يُحفظ السجل القديم تلقائياً.</p>
-            </div>
-            <div class="view-head__actions">
-              <button type="button" class="btn-neon btn-sm" id="addMaterialBtn">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg>
-                إضافة خامة
-              </button>
-            </div>
-          </div>
-          <div class="list-toolbar">
-            <div class="search-wrap">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
-              <input type="search" class="form-control" id="search-materials" placeholder="ابحث في الخامات…" autocomplete="off">
-            </div>
-            <span class="list-toolbar__count" id="count-materials"></span>
-          </div>
-          <div class="table-wrap">
-            <table class="admin-table">
-              <thead><tr><th>الخامة</th><th>الوحدة</th><th>السعر الحالي</th><th>آخر سعر</th><th>المورد</th><th>آخر تحديث</th><th class="cell-actions">إجراءات</th></tr></thead>
-              <tbody id="materialsTableBody"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- ================= Manual Services ================= -->
-        <section class="admin-view" data-view="manualServices" hidden>
-          <div class="view-head">
-            <div>
-              <h1>خدمات يدوية</h1>
-              <p>أضف خدمات يدوية خاصة بطلبات العملاء (غير موجودة ضمن الخدمات الثابتة) مع السعر والبيانات، ثم استخدمها في الإيصال.</p>
-            </div>
-            <div class="view-head__actions">
-              <button type="button" class="btn-neon btn-sm" id="addManualServiceBtn">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg>
-                إضافة خدمة يدوية
-              </button>
-            </div>
-          </div>
-          <div class="list-toolbar">
-            <div class="search-wrap">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
-              <input type="search" class="form-control" id="search-manualServices" placeholder="ابحث في الخدمات اليدوية…" autocomplete="off">
-            </div>
-            <span class="list-toolbar__count" id="count-manualServices"></span>
-          </div>
-          <div class="table-wrap">
-            <table class="admin-table">
-              <thead><tr><th>الخدمة</th><th>العميل</th><th>السعر</th><th>التصنيف</th><th>التاريخ</th><th class="cell-actions">إجراءات</th></tr></thead>
-              <tbody id="manualServicesTableBody"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- ================= Tax Filings ================= -->
-        <section class="admin-view" data-view="tax" hidden>
-          <div class="view-head">
-            <div>
-              <h1>الإقرارات الضريبية</h1>
-              <p>تجميع المبيعات تلقائياً حسب الفترة (شهري/ربع سنوي/نصف سنوي/سنوي) ورفع/تسجيل الإقرار مع مرجع الإيصال الإلكتروني.</p>
-            </div>
-            <div class="view-head__actions">
-              <button type="button" class="btn-neon btn-sm" id="taxGenerateBtn">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg>
-                إنشاء/تحديث فترة
-              </button>
-            </div>
-          </div>
-          <div class="list-toolbar">
-            <select class="form-select" id="taxFreq" aria-label="دورية الإقرار">
-              <option value="monthly">شهري</option>
-              <option value="quarterly">ربع سنوي</option>
-              <option value="halfyear">نصف سنوي</option>
-              <option value="yearly">سنوي</option>
-            </select>
-            <input type="date" class="form-control" id="taxFrom" aria-label="من">
-            <input type="date" class="form-control" id="taxTo" aria-label="إلى">
-            <button type="button" class="btn-ghost btn-sm" id="taxComputeBtn">احتساب الفترة</button>
-            <span class="list-toolbar__count" id="taxPeriodInfo"></span>
-          </div>
-          <div class="stat-grid" id="taxKpis"></div>
-          <div class="table-wrap" style="margin-top:1rem">
-            <table class="admin-table">
-              <thead><tr><th>الفترة</th><th>من - إلى</th><th>عدد الطلبات</th><th>إجمالي المبيعات</th><th>الضريبة</th><th>الحالة</th><th>مرجع الإيصال</th><th class="cell-actions">إجراءات</th></tr></thead>
-              <tbody id="taxTableBody"></tbody>
-            </table>
-          </div>
-        </section>
 
         <!-- ================= Backup ================= -->
         <section class="admin-view" data-view="backup" hidden>
@@ -1631,7 +1447,7 @@
     </div>
   </div>
 
-  <!-- ======================= Simple modal (accounting/tax/manual) ======================= -->
+  <!-- ======================= Simple modal ======================= -->
   <div class="modal fade" id="simpleModal" tabindex="-1" aria-labelledby="simpleModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
