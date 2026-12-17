@@ -29,8 +29,11 @@ export default async (request, context) => {
   const message = clean(input.message, 500);
   if (!message) return new Response('Message is required', { status: 400 });
 
-  const priority = Math.min(5, Math.max(1, Number(input.priority) || 3));
-  const tags = clean(input.tags || 'bell', 80);
+  // Realme (وغيره من skins) بيوقّع قناة Urgent (5) أحيانًا فالإشعار يوصل للتطبيق
+  // بدون ظهور في الشريط. قناة High (4) ثابتة وشغالة — بنقّص أي قيمة أعلى لـ 4.
+  const priority = Math.min(4, Math.max(1, Number(input.priority) || 3));
+  let tags = clean(input.tags || 'bell', 80);
+  if (!tags.includes('loudspeaker')) tags = tags ? tags + ',loudspeaker' : 'loudspeaker';
   const click = clean(input.click || '', 300);
 
   const url = new URL(NTFY_BASE + topic);

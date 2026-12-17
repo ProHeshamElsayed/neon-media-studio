@@ -2646,8 +2646,8 @@
       title: String(title || '🔔 إشعار جديد').substring(0, 120),
       message: String(body || '').substring(0, 500),
       // ntfy في وضع JSON يقبل الأولوية كرقم فقط: 1=min · 3=default · 4=high · 5=urgent (أعلى صوت واهتزاز)
-      priority: Number(options.priority) > 0 ? Math.min(5, Math.floor(Number(options.priority))) : 5,
-      tags: options.tags || ['bell'],
+      priority: Number(options.priority) > 0 ? Math.min(4, Math.floor(Number(options.priority))) : 4,
+      tags: options.tags || ['bell', 'loudspeaker'],
       click: options.click || 'https://neon-media-studio.netlify.app/admin.html'
     };
 
