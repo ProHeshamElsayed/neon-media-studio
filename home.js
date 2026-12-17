@@ -1742,11 +1742,7 @@ function renderClientsMarquee() {
             if (confirmationShown) return;
             confirmationShown = true;
             showSuccess(order, payment, text);
-            // الصندوق يظهر أولًا، وبعدين واتساب يفتح (نافذة واحدة).
-            // التأخير عشان العميل يشوف صندوق التأكيد قبل ما واتساب يسحب التركيز.
-            setTimeout(function () {
-              if (UI) UI.openWhatsApp(text);
-            }, 1400);
+            // صندوق التأكيد يفضل ظاهر. واتساب ما يفتحش إلا لما العميل يضغط الزر بنفسه.
           };
           var orderInstance = modal('orderModal');
           var orderModalEl = qs('#orderModal');
