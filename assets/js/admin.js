@@ -2821,10 +2821,13 @@
             stats.lastOrderAt || '', customer.createdAt || '', customer.nextFollowUp || '', customer.consent === false ? 'لا' : 'نعم']);
         });
     } else {
-      rows.push(['رقم الطلب', 'التاريخ', 'العميل', 'الهاتف', 'البريد', 'الخدمة', 'المبلغ', 'الحالة', 'طريقة الدفع', 'الملاحظات']);
+      rows.push(['رقم الطلب', 'التاريخ', 'العميل', 'الهاتف', 'البريد', 'الخدمة', 'قبل الضريبة', 'الضريبة', 'الإجمالي', 'العملة', 'طريقة الدفع', 'حالة الدفع', 'حالة الطلب', 'ملاحظات']);
       reportOrders().forEach(function (order) {
-        rows.push([order.id, order.createdAt, order.name, order.phone, order.email, order.serviceTitle,
-          order.amount, order.status, order.paymentMethod, order.notes]);
+        var subtotal = order.subtotal != null ? order.subtotal : (order.amount != null ? order.amount : '');
+        var vat = order.vatAmount != null ? order.vatAmount : (order.taxAmount != null ? order.taxAmount : '');
+        var total = order.total != null ? order.total : (order.amount != null ? order.amount : '');
+        rows.push([order.id || order.orderNo || '', order.createdAt || '', order.name || '', order.phone || '', order.email || order.customerEmail || '', order.serviceTitle || order.orderType || '',
+          subtotal, vat, total, order.currency || settings().currency, order.paymentMethod || '', order.paymentStatus || '', order.status || '', order.notes || '']);
       });
     }
     var csv = '\uFEFF' + rows.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n');
@@ -4668,7 +4671,41 @@ function fmtMoney(v){ return (Number(v||0)).toLocaleString('ar-EG', {minimumFrac
     return '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
   }
 
-  function exportOrdersCsv() {
+  
+  function exportTaxSummaryCsv() {
+    var orders = (store.get().orders || []).slice();
+    if (!orders.length) {
+      if (window.NeonUI) window.NeonUI.toast('لا توجد طلبات لحساب الملخص الضريبي.', 'info');
+      return;
+    }
+    var totalSales = 0, totalVat = 0, totalGross = 0;
+    var paid = 0, unpaid = 0;
+    orders.forEach(function (order) {
+      var subtotal = Number(order.subtotal != null ? order.subtotal : (order.amount != null ? order.amount : 0)) || 0;
+      var vat = Number(order.vatAmount != null ? order.vatAmount : (order.taxAmount != null ? order.taxAmount : 0)) || 0;
+      var gross = Number(order.total != null ? order.total : (order.amount != null ? order.amount : subtotal + vat)) || 0;
+      totalSales += subtotal;
+      totalVat += vat;
+      totalGross += gross;
+      var st = String(order.paymentStatus || order.status || '').trim();
+      if (/مدفوع|paid|completed/i.test(st) && !/جزئي|partial|غير/i.test(st)) paid += gross; else unpaid += gross;
+    });
+    var rows = [
+      ['البند', 'القيمة', 'ملاحظات'],
+      ['عدد الطلبات', orders.length, 'إجمالي الطلبات المسجلة'],
+      ['إجمالي المبيعات قبل الضريبة', totalSales.toFixed(2), 'من الطلبات'],
+      ['ضريبة المخرجات (VAT)', totalVat.toFixed(2), 'من الطلبات'],
+      ['إجمالي شامل الضريبة', totalGross.toFixed(2), 'من الطلبات'],
+      ['المحصل (مدفوع)', paid.toFixed(2), 'تقديري حسب حالة الدفع'],
+      ['غير محصل/معلّق', unpaid.toFixed(2), 'تقديري حسب حالة الدفع'],
+      ['صافي الضريبة المستحقة', totalVat.toFixed(2), 'اطرح ضريبة المدخلات يدويًا في Excel'],
+      ['تاريخ التصدير', new Date().toLocaleString('ar-EG'), '']
+    ];
+    var csv = '\uFEFF' + rows.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n');
+    downloadFile('neon-tax-summary-' + new Date().toISOString().slice(0, 10) + '.csv', csv, 'text/csv;charset=utf-8');
+    if (window.NeonUI) window.NeonUI.toast('تم تصدير الملخص الضريبي إلى CSV.', 'success');
+  }
+function exportOrdersCsv() {
     var list = filteredOrders();
     if (!list.length) {
       if (window.NeonUI) window.NeonUI.toast('لا توجد طلبات لتصديرها.', 'info');
@@ -5188,6 +5225,10 @@ function fmtMoney(v){ return (Number(v||0)).toLocaleString('ar-EG', {minimumFrac
     if (exportOrders) exportOrders.addEventListener('click', exportOrdersCsv);
     var exportOrders2 = qs('#exportOrdersCsvBtn2');
     if (exportOrders2) exportOrders2.addEventListener('click', exportOrdersCsv);
+    var exportTaxCsvBtn = qs('#exportTaxCsvBtn');
+    if (exportTaxCsvBtn) exportTaxCsvBtn.addEventListener('click', exportTaxSummaryCsv);
+    var exportCustomersCsvBtn2 = qs('#exportCustomersCsvBtn2');
+    if (exportCustomersCsvBtn2) exportCustomersCsvBtn2.addEventListener('click', exportCustomersCsv);
 
     var markAllRead = qs('#markAllReadBtn');
     if (markAllRead) {
