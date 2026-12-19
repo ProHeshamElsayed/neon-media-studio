@@ -203,10 +203,17 @@
   function applyMaintenance(settings) {
     var on = !!(settings && settings.maintenanceEnabled) && !isAdminPage();
     var el = ensureMaintenanceOverlay();
-    el.hidden = !on;
-    document.documentElement.classList.toggle('maintenance-on', on);
-    document.body.classList.toggle('maintenance-on', on);
-    if (!on) return;
+    if (!on) {
+      el.hidden = true;
+      el.style.display = 'none';
+      document.documentElement.classList.remove('maintenance-on');
+      document.body.classList.remove('maintenance-on');
+      return;
+    }
+    el.hidden = false;
+    el.style.display = 'grid';
+    document.documentElement.classList.add('maintenance-on');
+    document.body.classList.add('maintenance-on');
     var title = el.querySelector('#maintenanceTitle');
     var msg = el.querySelector('#maintenanceMessage');
     var wa = el.querySelector('#maintenanceWa');
@@ -217,9 +224,9 @@
     if (logo) { logo.src = settings.logo || 'assets/img/logo.svg'; }
     var digits = String(settings.whatsapp || '').replace(/\D/g, '');
     var text = 'مرحبًا، الموقع ظاهر عليه صيانة وعايز أتواصل معاكم.';
-    if (wa) { wa.textContent = settings.maintenanceCta || 'تواصل على واتساب'; wa.href = digits ? ('https://wa.me/' + digits + '?text=' + encodeURIComponent(text)) : '#'; }
+    if (wa) { wa.textContent = settings.maintenanceCta || 'تواصل على واتساب'; wa.href = digits ? ('https://wa.me/' + digits + '?text=' + encodeURIComponent(text)) : '#'; wa.style.display = digits ? '' : 'none'; }
     var tel = String(settings.phone || '').replace(/[^\d+]/g, '');
-    if (phone) { phone.href = tel ? ('tel:' + tel) : (settings.email ? ('mailto:' + settings.email) : '#'); phone.textContent = tel ? 'اتصال' : 'إيميل'; }
+    if (phone) { phone.href = tel ? ('tel:' + tel) : (settings.email ? ('mailto:' + settings.email) : '#'); phone.textContent = tel ? 'اتصال' : 'إيميل'; phone.style.display = (tel || settings.email) ? '' : 'none'; }
   }
 
   function applySettings(settings) {
