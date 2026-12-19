@@ -170,12 +170,66 @@
   /* ------------------------------------------------------------------------
      Site settings binding
      ------------------------------------------------------------------------ */
+  function isAdminPage() {
+    try {
+      var p = (location.pathname || '').toLowerCase();
+      return p.indexOf('admin.html') !== -1 || document.body.classList.contains('admin-page');
+    } catch (e) { return false; }
+  }
+
+  function ensureMaintenanceOverlay() {
+    var el = document.getElementById('maintenanceOverlay');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'maintenanceOverlay';
+    el.className = 'maintenance-overlay';
+    el.hidden = true;
+    el.innerHTML =
+      '<div class="maintenance-card">' +
+        '<div class="maintenance-badge">🛠️ وضع الصيانة</div>' +
+        '<img class="maintenance-logo" id="maintenanceLogo" alt="Neon Media" />' +
+        '<h1 id="maintenanceTitle">الموقع في صيانة مؤقتة</h1>' +
+        '<p id="maintenanceMessage"></p>' +
+        '<div class="maintenance-actions">' +
+          '<a id="maintenanceWa" class="btn-neon" href="#" target="_blank" rel="noopener noreferrer">تواصل على واتساب</a>' +
+          '<a id="maintenancePhone" class="btn-ghost" href="#">اتصال</a>' +
+        '</div>' +
+        '<p class="maintenance-note">للمدير: لوحة التحكم متاحة من <a href="admin.html">admin.html</a></p>' +
+      '</div>';
+    document.body.appendChild(el);
+    return el;
+  }
+
+  function applyMaintenance(settings) {
+    var on = !!(settings && settings.maintenanceEnabled) && !isAdminPage();
+    var el = ensureMaintenanceOverlay();
+    el.hidden = !on;
+    document.documentElement.classList.toggle('maintenance-on', on);
+    document.body.classList.toggle('maintenance-on', on);
+    if (!on) return;
+    var title = el.querySelector('#maintenanceTitle');
+    var msg = el.querySelector('#maintenanceMessage');
+    var wa = el.querySelector('#maintenanceWa');
+    var phone = el.querySelector('#maintenancePhone');
+    var logo = el.querySelector('#maintenanceLogo');
+    if (title) title.textContent = settings.maintenanceTitle || 'الموقع في صيانة مؤقتة';
+    if (msg) msg.textContent = settings.maintenanceMessage || 'بنحدّث الموقع حاليًا. جرّب تاني قريبًا.';
+    if (logo) { logo.src = settings.logo || 'assets/img/logo.svg'; }
+    var digits = String(settings.whatsapp || '').replace(/\D/g, '');
+    var text = 'مرحبًا، الموقع ظاهر عليه صيانة وعايز أتواصل معاكم.';
+    if (wa) { wa.textContent = settings.maintenanceCta || 'تواصل على واتساب'; wa.href = digits ? ('https://wa.me/' + digits + '?text=' + encodeURIComponent(text)) : '#'; }
+    var tel = String(settings.phone || '').replace(/[^\d+]/g, '');
+    if (phone) { phone.href = tel ? ('tel:' + tel) : (settings.email ? ('mailto:' + settings.email) : '#'); phone.textContent = tel ? 'اتصال' : 'إيميل'; }
+  }
+
   function applySettings(settings) {
     if (!settings) return;
 
     // Accept either the full store data object or just the settings object,
     // so `data-bind="settings.x"` resolves correctly in both cases.
     var root = (settings.settings && typeof settings.settings === 'object') ? settings : { settings: settings };
+    var s = root.settings || settings;
+    applyMaintenance(s);
 
     qsa('[data-bind]').forEach(function (el) {
       var value = getPath(root, el.getAttribute('data-bind'));

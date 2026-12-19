@@ -897,6 +897,11 @@ function renderClientsMarquee() {
 
   function openOrder(kind, id) {
     if (!data) return;
+    if (data.settings.maintenanceEnabled === true) {
+      if (UI) UI.toast(data.settings.maintenanceMessage || 'الموقع في صيانة مؤقتة حالياً.', 'info', 5000);
+      if (UI) UI.openWhatsApp('مرحبًا نِيون ميديا، الموقع ظاهر عليه صيانة وعايز أتواصل معاكم.');
+      return;
+    }
     if (data.settings.ordersEnabled === false) {
       if (UI) UI.toast('استقبال الطلبات متوقف مؤقتًا. تواصل معنا على واتساب.', 'info', 5000);
       if (UI) UI.openWhatsApp(data.settings.orderDisabledText || 'مرحبًا نِيون ميديا، أريد الاستفسار عن خدماتكم.');

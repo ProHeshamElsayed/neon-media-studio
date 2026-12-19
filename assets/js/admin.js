@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    NÉON MEDIA — Admin Panel Runtime
    Login · Dashboard · CRUD · Settings · Security · Backup · Cloud
    يعمل بدون خادم: كل البيانات تُحفظ محليًا (localStorage) مع مزامنة اختيارية.
@@ -860,6 +860,10 @@
           { value: 'light', label: 'فاتح' }
         ] },
         { key: 'ordersEnabled', label: 'استقبال الطلبات', type: 'switch', default: true },
+        { key: 'maintenanceEnabled', label: 'وضع الصيانة (إغلاق الموقع مؤقتًا)', type: 'switch', default: false, hint: 'عند التفعيل يظهر للزوار شاشة صيانة ويُعطّل تصفح الموقع مؤقتًا. لوحة التحكم تظل تعمل.' },
+        { key: 'maintenanceTitle', label: 'عنوان شاشة الصيانة', type: 'text', full: true, placeholder: 'الموقع في صيانة مؤقتة' },
+        { key: 'maintenanceMessage', label: 'رسالة الصيانة', type: 'textarea', full: true, rows: 3, placeholder: 'بنحدّث الموقع حاليًا...' },
+        { key: 'maintenanceCta', label: 'نص زر التواصل في الصيانة', type: 'text', placeholder: 'تواصل على واتساب' },
         { key: 'onlinePaymentEnabled', label: 'إظهار الدفع الإلكتروني', type: 'switch', default: true },
         { key: 'paymentNote', label: 'ملاحظة الدفع', type: 'textarea', full: true, rows: 3 }
       ]
@@ -3579,6 +3583,7 @@
       siteStatus.innerHTML = [
         miniStatus('check', 'الموقع يعمل', 'الصفحات متاحة والبيانات محفوظة محليًا.', 'نشط', 'chip--green'),
         miniStatus('bag', 'استقبال الطلبات', s.ordersEnabled === false ? 'نموذج الطلب متوقف مؤقتًا.' : 'نموذج الطلب يرسل الطلبات إلى واتساب.', s.ordersEnabled === false ? 'متوقف' : 'مفعل', s.ordersEnabled === false ? 'chip--muted' : 'chip--green'),
+        miniStatus('shield', 'وضع الصيانة', s.maintenanceEnabled ? 'الموقع مغلق مؤقتًا بصفحة صيانة (لوحة التحكم شغالة).' : 'الموقع شغال للزوار بشكل طبيعي.', s.maintenanceEnabled ? 'مفعّل' : 'مغلق', s.maintenanceEnabled ? 'chip--warn' : 'chip--green'),
         miniStatus('card', 'الدفع الإلكتروني', s.onlinePaymentEnabled === false ? 'خيارات الدفع الإلكتروني مخفية.' : 'طرق الدفع تظهر داخل نموذج الطلب.', s.onlinePaymentEnabled === false ? 'متوقف' : 'مفعل', s.onlinePaymentEnabled === false ? 'chip--muted' : 'chip--green'),
     miniStatus('card', 'ضريبة القيمة المضافة', s.vatEnabled ? 'تُضاف الضريبة تلقائيًا للطلبات والفواتير الجديدة.' : 'غير مفعّلة — الفواتير تصدر بدون ضريبة حتى تسجّل.', s.vatEnabled ? 'مفعلة ' + (Number(s.vatRate) || 0) + '%' : 'غير مفعلة', s.vatEnabled ? 'chip--green' : 'chip--muted'),
         miniStatus('cloud', 'المزامنة السحابية', cloudOn ? 'Firebase Firestore متصل بمشروعك.' : 'البيانات محفوظة في هذا المتصفح فقط.', CLOUD_LABELS[cloudStatus] || 'محلي', cloudStatus === 'connected' ? 'chip--green' : ((cloudStatus === 'error' || cloudStatus === 'forbidden') ? 'chip--pink' : 'chip--accent')),
@@ -5473,3 +5478,4 @@ function exportOrdersCsv() {
     boot();
   }
 })();
+
